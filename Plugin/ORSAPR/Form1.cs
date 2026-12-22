@@ -533,42 +533,47 @@
 
         private void label3_Click(object sender, EventArgs e)
         {
+
         }
 
         private void label7_Click(object sender, EventArgs e)
         {
+
         }
 
         private void pictureBox1_Click_1(object sender, EventArgs e)
         {
+
         }
 
         private void groupBox2_Enter(object sender, EventArgs e)
         {
+
         }
 
         private void label5_Click(object sender, EventArgs e)
         {
+
         }
 
         private void label4_Click(object sender, EventArgs e)
         {
+
         }
 
         private void textBox7_TextChanged(object sender, EventArgs e)
         {
+
         }
 
         private void textBox8_TextChanged(object sender, EventArgs e)
         {
-        }
 
-        private void label7_Click_1(object sender, EventArgs e)
-        {
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+
         }
     }
 }
