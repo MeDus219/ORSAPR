@@ -19,11 +19,11 @@
 
         private readonly AudioSpeakerBuilder _builder;
         private readonly SpeakerParameters _parameters;
-        private readonly Dictionary<Control, Rectangle> _initialBounds =
-            new Dictionary<Control, Rectangle>();
-        private readonly Dictionary<Control, float> _initialFontSizes =
-            new Dictionary<Control, float>();
+        private readonly Dictionary<Control, Rectangle> _initialBounds;
+        private readonly Dictionary<Control, float> _initialFontSizes;
+
         private Size _initialClientSize;
+
 
         /// <summary>
         /// Инициализирует главный интерфейс, очищает поля ввода
@@ -44,6 +44,8 @@
             textBoxT.TextChanged += ParameterField_TextChanged;
             textBoxD1.TextChanged += ParameterField_TextChanged;
             textBoxD2.TextChanged += ParameterField_TextChanged;
+            _initialBounds = new Dictionary<Control, Rectangle>();
+            _initialFontSizes = new Dictionary<Control, float>();
         }
 
         /// <summary>
@@ -531,47 +533,47 @@
             BuildModel();
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        private void Label3Click(object sender, EventArgs e)
         {
 
         }
 
-        private void label7_Click(object sender, EventArgs e)
+        private void Label7Click(object sender, EventArgs e)
         {
 
         }
 
-        private void pictureBox1_Click_1(object sender, EventArgs e)
+        private void PictureBox1Click_1(object sender, EventArgs e)
         {
 
         }
 
-        private void groupBox2_Enter(object sender, EventArgs e)
+        private void GroupBox2Enter(object sender, EventArgs e)
         {
 
         }
 
-        private void label5_Click(object sender, EventArgs e)
+        private void Label5Click(object sender, EventArgs e)
         {
 
         }
 
-        private void label4_Click(object sender, EventArgs e)
+        private void Label4Click(object sender, EventArgs e)
         {
 
         }
 
-        private void textBox7_TextChanged(object sender, EventArgs e)
+        private void TextBox7TextChanged(object sender, EventArgs e)
         {
 
         }
 
-        private void textBox8_TextChanged(object sender, EventArgs e)
+        private void TextBox8TextChanged(object sender, EventArgs e)
         {
 
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void Form1Load(object sender, EventArgs e)
         {
 
         }
