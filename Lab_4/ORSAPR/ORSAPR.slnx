@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Model.Tests/Model.Tests.csproj" Id="19fcf883-e136-4aaa-a704-5a030693005d" />
+  <Project Path="Model/Model.csproj" Id="30e99783-3a3d-4b69-ade1-a99296c24846" />
+  <Project Path="ORSAPR/ORSAPR.csproj" Id="572b0477-50e7-40c3-836b-bfedb46d5586" />
+  <Project Path="Wrapper/Wrapper.csproj" Id="4d1b98bf-0dd5-4eef-9f63-adcea72d4041" />
+</Solution>
