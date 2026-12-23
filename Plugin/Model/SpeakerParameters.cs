@@ -94,6 +94,7 @@
         /// </summary>
         public const double MinTopOffsetN2 = 30.0;
 
+        //TODO: XML-comments
         private double _height;
         private double _depth;
         private double _width;
@@ -265,6 +266,7 @@
         {
             get
             {
+                //TODO: RSDN
                 return _height - (Gap + OffsetN1) - _lowerDiameter - _upperDiameter;
             }
         }
@@ -288,12 +290,14 @@
                 Math.Max(minWidthForD1, minWidthForD2));
 
             double maxD1ByWidth = _width - (MinSideOffsetB1 * 2.0);
+            //TODO: RSDN
             double maxD1ByHeight = _height - _upperDiameter - MinTopOffsetN2 - fixedVertical;
             DynamicMaxLowerDiameter = Math.Min(
                 BaseMaxLowerDiameter,
                 Math.Min(maxD1ByWidth, maxD1ByHeight));
 
             double maxD2ByWidth = _width - (MinSideOffsetB2 * 2.0);
+            //TODO: RSDN
             double maxD2ByHeight = _height - _lowerDiameter - MinTopOffsetN2 - fixedVertical;
             DynamicMaxUpperDiameter = Math.Min(
                 BaseMaxUpperDiameter,
@@ -309,6 +313,7 @@
             List<string> errors = ValidateAll();
             if (errors.Count > 0)
             {
+                //TODO: RSDN
                 throw new ArgumentException(string.Join(Environment.NewLine, errors));
             }
         }
@@ -324,12 +329,14 @@
 
             if (_height < BaseMinHeight || _height > MaxHeight)
             {
+                //TODO: use consts
                 errors.Add(
                     "Высота (H): значение должно быть в диапазоне от 200 до 500 мм");
             }
 
             if (_width < BaseMinWidth || _width > MaxWidth)
             {
+                //TODO: use consts
                 errors.Add(
                     "Ширина (W): значение должно быть в диапазоне от 150 до 300 мм");
             }
