@@ -14,6 +14,7 @@
     /// </summary>
     public partial class Form1 : Form
     {
+        //TODO: XML-comments
         private static readonly Color ErrorBackColor = Color.LightCoral;
         private static readonly Color ValidBackColor = SystemColors.Window;
 
@@ -167,6 +168,7 @@
         /// Рекурсивно применяет коэффициенты масштабирования координат и шрифтов
         /// ко всем дочерним элементам управления.
         /// </summary>
+        /// //TODO: RSDN
         /// <param name="parent">Родительский контейнер элементов управления.</param>
         /// <param name="scaleX">Коэффициент масштабирования по горизонтали.</param>
         /// <param name="scaleY">Коэффициент масштабирования по вертикали.</param>
