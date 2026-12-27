@@ -146,7 +146,6 @@
             this.lblLimitD.Size = new System.Drawing.Size(97, 20);
             this.lblLimitD.TabIndex = 8;
             this.lblLimitD.Text = "Глубина (D)";
-            this.lblLimitD.Click += new System.EventHandler(this.Label3Click);
             // 
             // lblLimitT
             // 
@@ -183,7 +182,6 @@
             this.lblB1.Size = new System.Drawing.Size(325, 20);
             this.lblB1.TabIndex = 12;
             this.lblB1.Text = "Боковые отступы нижнего динамика (B1):";
-            this.lblB1.Click += new System.EventHandler(this.Label7Click);
             // 
             // lblB2
             // 
@@ -235,7 +233,6 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.PictureBox1Click_1);
             // 
             // groupBox2
             // 
@@ -263,7 +260,6 @@
             this.groupBox2.TabIndex = 19;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Вводимые параметры";
-            this.groupBox2.Enter += new System.EventHandler(this.GroupBox2Enter);
             // 
             // label6
             // 
@@ -282,7 +278,6 @@
             this.label5.Size = new System.Drawing.Size(98, 20);
             this.label5.TabIndex = 16;
             this.label5.Text = "100 - 250мм";
-            this.label5.Click += new System.EventHandler(this.Label5Click);
             // 
             // label4
             // 
@@ -292,7 +287,6 @@
             this.label4.Size = new System.Drawing.Size(71, 20);
             this.label4.TabIndex = 15;
             this.label4.Text = "5 - 15мм";
-            this.label4.Click += new System.EventHandler(this.Label4Click);
             // 
             // label3
             // 
@@ -328,7 +322,6 @@
             this.textBoxB1.Name = "textBoxB1";
             this.textBoxB1.Size = new System.Drawing.Size(120, 26);
             this.textBoxB1.TabIndex = 24;
-            this.textBoxB1.TextChanged += new System.EventHandler(this.TextBox7TextChanged);
             // 
             // textBoxB2
             // 
@@ -336,7 +329,6 @@
             this.textBoxB2.Name = "textBoxB2";
             this.textBoxB2.Size = new System.Drawing.Size(120, 26);
             this.textBoxB2.TabIndex = 25;
-            this.textBoxB2.TextChanged += new System.EventHandler(this.TextBox8TextChanged);
             // 
             // textBoxN2
             // 
@@ -373,7 +365,8 @@
             // richTextBoxNotifications
             // 
             this.richTextBoxNotifications.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.richTextBoxNotifications.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.richTextBoxNotifications.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))),
+            ((int)(((byte)(128)))), ((int)(((byte)(128)))));
             this.richTextBoxNotifications.Location = new System.Drawing.Point(6, 25);
             this.richTextBoxNotifications.Name = "richTextBoxNotifications";
             this.richTextBoxNotifications.ReadOnly = true;
@@ -394,8 +387,6 @@
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Компьютерная аудиоколонка";
-            this.Load += new System.EventHandler(this.Form1Load);
-            this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();

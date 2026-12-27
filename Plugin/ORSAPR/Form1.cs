@@ -532,50 +532,5 @@
         {
             BuildModel();
         }
-
-        private void Label3Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Label7Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void PictureBox1Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void GroupBox2Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Label5Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Label4Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void TextBox7TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void TextBox8TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Form1Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

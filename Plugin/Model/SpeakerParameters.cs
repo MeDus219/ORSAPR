@@ -325,37 +325,37 @@
             if (_height < BaseMinHeight || _height > MaxHeight)
             {
                 errors.Add(
-                    "Высота (H): значение должно быть в диапазоне от 200 до 500 мм");
+                    $"Высота (H): значение должно быть в диапазоне от {BaseMinHeight} до {MaxHeight}");
             }
 
             if (_width < BaseMinWidth || _width > MaxWidth)
             {
                 errors.Add(
-                    "Ширина (W): значение должно быть в диапазоне от 150 до 300 мм");
+                    $"Ширина (W): значение должно быть в диапазоне от {BaseMinWidth} до {MaxWidth} мм");
             }
 
             if (_depth < MinDepth || _depth > MaxDepth)
             {
                 errors.Add(
-                    "Глубина (D): значение должно быть в диапазоне от 120 до 240 мм");
+                    $"Глубина (D): значение должно быть в диапазоне от {MinDepth} до {MaxDepth} мм");
             }
 
             if (_wallThickness < MinWallThickness || _wallThickness > MaxWallThickness)
             {
                 errors.Add(
-                    "Толщина стенок (T): значение должно быть в диапазоне от 5 до 15 мм");
+                    $"Толщина стенок (T): значение должно быть в диапазоне от {MinWallThickness} до {MaxWallThickness} мм");
             }
 
             if (_lowerDiameter < MinLowerDiameter || _lowerDiameter > BaseMaxLowerDiameter)
             {
                 errors.Add(
-                    "Динамик 1 (D1): значение должно быть в диапазоне от 100 до 250 мм");
+                    $"Динамик 1 (D1): значение должно быть в диапазоне от {MinLowerDiameter} до {BaseMaxLowerDiameter} мм");
             }
 
             if (_upperDiameter < MinUpperDiameter || _upperDiameter > BaseMaxUpperDiameter)
             {
                 errors.Add(
-                    "Динамик 2 (D2): значение должно быть в диапазоне от 40 до 190 мм");
+                    $"Динамик 2 (D2): значение должно быть в диапазоне от {MinUpperDiameter} до {BaseMaxUpperDiameter} мм");
             }
 
             if (SideOffsetB1 < 0)
@@ -368,7 +368,7 @@
             {
                 errors.Add(
                     "Нарушено условие собираемости по ширине для D1: "
-                    + "отступ B1 должен быть не менее 25 мм");
+                    + $"отступ B1 должен быть не менее {MinSideOffsetB1} мм");
             }
 
             if (SideOffsetB2 < 0)
@@ -381,7 +381,7 @@
             {
                 errors.Add(
                     "Нарушено условие собираемости по ширине для D2: "
-                    + "отступ B2 должен быть не менее 55 мм");
+                    + $"отступ B2 должен быть не менее {MinSideOffsetB2} мм");
             }
 
             if (TopOffsetN2 < 0)
@@ -394,7 +394,7 @@
             {
                 errors.Add(
                     "Нарушено условие собираемости по высоте: "
-                    + "отступ N2 должен быть не менее 30 мм");
+                    + $"отступ N2 должен быть не менее {MinTopOffsetN2} мм");
             }
 
             return errors;
