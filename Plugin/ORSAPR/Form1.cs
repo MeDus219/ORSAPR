@@ -14,7 +14,6 @@
     /// </summary>
     public partial class Form1 : Form
     {
-        //TODO: XML-comments
         private static readonly Color ErrorBackColor = Color.LightCoral;
         private static readonly Color ValidBackColor = SystemColors.Window;
 
@@ -24,7 +23,6 @@
         private readonly Dictionary<Control, float> _initialFontSizes;
 
         private Size _initialClientSize;
-
 
         /// <summary>
         /// Инициализирует главный интерфейс, очищает поля ввода
@@ -37,28 +35,24 @@
             richTextBoxNotifications.ForeColor = Color.Red;
             _builder = new AudioSpeakerBuilder();
             _parameters = new SpeakerParameters();
-            ClearAllTextBoxes();
-            ResetFieldColors();
-            textBoxH.TextChanged += ParameterField_TextChanged;
-            textBoxW.TextChanged += ParameterField_TextChanged;
-            textBoxD.TextChanged += ParameterField_TextChanged;
-            textBoxT.TextChanged += ParameterField_TextChanged;
-            textBoxD1.TextChanged += ParameterField_TextChanged;
-            textBoxD2.TextChanged += ParameterField_TextChanged;
             _initialBounds = new Dictionary<Control, Rectangle>();
             _initialFontSizes = new Dictionary<Control, float>();
+            ClearAllTextBoxes();
+            ResetFieldColors();
+            SubscribeFieldEvents();
         }
 
         /// <summary>
-        /// Проверяет корректность всех введённых параметров, запускает КОМПАС-3D
-        /// и выполняет построение 3D-модели аудиоколонки.
+        /// Проверяет корректность введённых параметров, запускает
+        /// КОМПАС-3D и выполняет построение 3D-модели аудиоколонки.
         /// </summary>
         public void BuildModel()
         {
             if (!ValidateAndRefresh(true))
             {
                 MessageBox.Show(
-                    "Фигура не может быть построена. Проверьте выделенные поля.",
+                    "Фигура не может быть построена. "
+                    + "Проверьте выделенные поля.",
                     "Ошибка построения",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -88,8 +82,8 @@
         }
 
         /// <summary>
-        /// Выполняет инициализацию параметров пропорционального масштабирования
-        /// элементов интерфейса после полной загрузки окна формы.
+        /// Выполняет инициализацию параметров пропорционального
+        /// масштабирования интерфейса после полной загрузки окна формы.
         /// </summary>
         /// <param name="e">Аргументы события загрузки формы.</param>
         protected override void OnLoad(EventArgs e)
@@ -98,10 +92,55 @@
             InitializeScaling();
         }
 
-        /// <summary>
-        /// Запоминает исходные размеры окна и дочерних элементов управления
-        /// для корректного масштабирования при развёртывании на весь экран.
-        /// </summary>
+        private void SubscribeFieldEvents()
+        {
+            textBoxH.TextChanged += ParameterField_TextChanged;
+            textBoxW.TextChanged += ParameterField_TextChanged;
+            textBoxD.TextChanged += ParameterField_TextChanged;
+            textBoxT.TextChanged += ParameterField_TextChanged;
+            textBoxD1.TextChanged += ParameterField_TextChanged;
+            textBoxD2.TextChanged += ParameterField_TextChanged;
+
+            checkBoxFillet.CheckedChanged += CheckBoxFillet_CheckedChanged;
+            checkBoxLegs.CheckedChanged += CheckBoxLegs_CheckedChanged;
+            textBoxFilletRadius.Leave += ParameterField_Changed;
+            textBoxLegHeight.Leave += ParameterField_Changed;
+            textBoxFilletRadius.KeyPress += TextBox_OnlyDigitKeyPress;
+            textBoxLegHeight.KeyPress += TextBox_OnlyDigitKeyPress;
+        }
+
+        private void CheckBoxFillet_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxFilletRadius.Enabled = checkBoxFillet.Checked;
+            if (!checkBoxFillet.Checked)
+            {
+                textBoxFilletRadius.Clear();
+                textBoxFilletRadius.BackColor = SystemColors.Control;
+            }
+            else
+            {
+                textBoxFilletRadius.BackColor = ValidBackColor;
+            }
+
+            ValidateAndRefresh(false);
+        }
+
+        private void CheckBoxLegs_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxLegHeight.Enabled = checkBoxLegs.Checked;
+            if (!checkBoxLegs.Checked)
+            {
+                textBoxLegHeight.Clear();
+                textBoxLegHeight.BackColor = SystemColors.Control;
+            }
+            else
+            {
+                textBoxLegHeight.BackColor = ValidBackColor;
+            }
+
+            ValidateAndRefresh(false);
+        }
+
         private void InitializeScaling()
         {
             AutoScaleMode = AutoScaleMode.None;
@@ -121,11 +160,6 @@
             Resize += Form1_Resize;
         }
 
-        /// <summary>
-        /// Рекурсивно сохраняет начальные координаты, размеры и кегль шрифта
-        /// для всех вложенных элементов управления формы.
-        /// </summary>
-        /// <param name="parent">Родительский контейнер элементов управления.</param>
         private void SaveInitialControlMetrics(Control parent)
         {
             foreach (Control control in parent.Controls)
@@ -140,12 +174,6 @@
             }
         }
 
-        /// <summary>
-        /// Пересчитывает размеры и шрифты всех элементов управления при изменении
-        /// размеров окна или переходе в полноэкранный режим.
-        /// </summary>
-        /// <param name="sender">Источник события изменения размера.</param>
-        /// <param name="e">Аргументы события.</param>
         private void Form1_Resize(object sender, EventArgs e)
         {
             if (WindowState == FormWindowState.Minimized
@@ -156,7 +184,8 @@
             }
 
             float scaleX = (float)ClientSize.Width / _initialClientSize.Width;
-            float scaleY = (float)ClientSize.Height / _initialClientSize.Height;
+            float scaleY =
+                (float)ClientSize.Height / _initialClientSize.Height;
             float fontScale = Math.Min(scaleX, scaleY);
 
             SuspendLayout();
@@ -164,15 +193,6 @@
             ResumeLayout(true);
         }
 
-        /// <summary>
-        /// Рекурсивно применяет коэффициенты масштабирования координат и шрифтов
-        /// ко всем дочерним элементам управления.
-        /// </summary>
-        /// //TODO: RSDN
-        /// <param name="parent">Родительский контейнер элементов управления.</param>
-        /// <param name="scaleX">Коэффициент масштабирования по горизонтали.</param>
-        /// <param name="scaleY">Коэффициент масштабирования по вертикали.</param>
-        /// <param name="fontScale">Коэффициент масштабирования размера шрифта.</param>
         private void ApplyControlScaling(
             Control parent,
             float scaleX,
@@ -192,7 +212,9 @@
                 }
 
                 float initialFontSize;
-                if (_initialFontSizes.TryGetValue(control, out initialFontSize))
+                if (_initialFontSizes.TryGetValue(
+                    control,
+                    out initialFontSize))
                 {
                     float newSize = Math.Max(7.0f, initialFontSize * fontScale);
                     if (Math.Abs(control.Font.Size - newSize) > 0.1f)
@@ -211,9 +233,6 @@
             }
         }
 
-        /// <summary>
-        /// Очищает все поля ввода, расчётные поля и окно уведомлений при запуске.
-        /// </summary>
         private void ClearAllTextBoxes()
         {
             textBoxH.Clear();
@@ -225,16 +244,15 @@
             textBoxB1.Clear();
             textBoxB2.Clear();
             textBoxN2.Clear();
+            checkBoxFillet.Checked = false;
+            textBoxFilletRadius.Clear();
+            textBoxFilletRadius.Enabled = false;
+            checkBoxLegs.Checked = false;
+            textBoxLegHeight.Clear();
+            textBoxLegHeight.Enabled = false;
             richTextBoxNotifications.Clear();
         }
 
-        /// <summary>
-        /// Преобразует строковое значение из текстового поля в вещественное число
-        /// с поддержкой разделителей «точка» и «запятая».
-        /// </summary>
-        /// <param name="text">Введённая пользователем строка.</param>
-        /// <param name="value">Результат преобразования в число типа <see cref="double"/>.</param>
-        /// <returns><c>true</c>, если строка успешно распознана как число; иначе <c>false</c>.</returns>
         private bool TryParseDouble(string text, out double value)
         {
             string normalized = text.Trim().Replace(',', '.');
@@ -245,12 +263,6 @@
                 out value);
         }
 
-        /// <summary>
-        /// Выполняет валидацию всех вводимых и расчётных параметров, обновляет
-        /// цветовую индикацию полей и выводит список ошибок в блок уведомлений.
-        /// </summary>
-        /// <param name="validateEmptyFields">Признак необходимости считать пустые поля ошибкой.</param>
-        /// <returns><c>true</c>, если все параметры корректны; иначе <c>false</c>.</returns>
         private bool ValidateAndRefresh(bool validateEmptyFields)
         {
             List<string> errors = new List<string>();
@@ -315,6 +327,40 @@
                 errors,
                 out d2);
 
+            double filletRadius = 5.0;
+            bool validFillet = !checkBoxFillet.Checked
+                || ValidateSingleField(
+                    textBoxFilletRadius,
+                    "Радиус скругления",
+                    SpeakerParameters.MinFilletRadius,
+                    SpeakerParameters.MaxFilletRadius,
+                    validateEmptyFields,
+                    errors,
+                    out filletRadius);
+
+            double legHeight = 4.0;
+            bool validLegs = !checkBoxLegs.Checked
+                || ValidateSingleField(
+                    textBoxLegHeight,
+                    "Высота ножек",
+                    SpeakerParameters.MinLegHeight,
+                    SpeakerParameters.MaxLegHeight,
+                    validateEmptyFields,
+                    errors,
+                    out legHeight);
+
+            _parameters.IsFilletEnabled = checkBoxFillet.Checked;
+            if (checkBoxFillet.Checked && validFillet)
+            {
+                _parameters.FilletRadius = filletRadius;
+            }
+
+            _parameters.IsLegsEnabled = checkBoxLegs.Checked;
+            if (checkBoxLegs.Checked && validLegs)
+            {
+                _parameters.LegHeight = legHeight;
+            }
+
             if (validH && validW && validD && validT && validD1 && validD2)
             {
                 _parameters.Height = h;
@@ -339,28 +385,20 @@
             }
 
             richTextBoxNotifications.ForeColor = Color.Red;
-            richTextBoxNotifications.Text = string.Join(Environment.NewLine, errors);
+            richTextBoxNotifications.Text = string.Join(
+                Environment.NewLine,
+                errors);
             return validH
                 && validW
                 && validD
                 && validT
                 && validD1
                 && validD2
+                && validFillet
+                && validLegs
                 && errors.Count == 0;
         }
 
-        /// <summary>
-        /// Проверяет отдельное текстовое поле на пустоту, числовой формат
-        /// и попадание в заданный диапазон допустимых значений.
-        /// </summary>
-        /// <param name="box">Проверяемое текстовое поле.</param>
-        /// <param name="title">Отображаемое название параметра для текста ошибки.</param>
-        /// <param name="min">Минимально допустимое значение параметра, мм.</param>
-        /// <param name="max">Максимально допустимое значение параметра, мм.</param>
-        /// <param name="validateEmpty">Признак проверки поля на пустое значение.</param>
-        /// <param name="errors">Список для накопления сообщений об ошибках.</param>
-        /// <param name="value">Распознанное числовое значение параметра.</param>
-        /// <returns><c>true</c>, если значение корректно; иначе <c>false</c>.</returns>
         private bool ValidateSingleField(
             TextBox box,
             string title,
@@ -393,21 +431,14 @@
             {
                 box.BackColor = ErrorBackColor;
                 errors.Add(
-                    string.Format(
-                        "{0}: значение должно быть в диапазоне от {1} до {2} мм",
-                        title,
-                        min,
-                        max));
+                    $"{title}: значение должно быть в диапазоне "
+                    + $"от {min} до {max} мм");
                 return false;
             }
 
             return true;
         }
 
-        /// <summary>
-        /// Выполняет перерасчёт зависимых отступов B1, B2 и N2 в реальном времени,
-        /// когда во всех шести полях ввода указаны корректные числовые значения.
-        /// </summary>
         private void UpdateCalculatedFieldsOnly()
         {
             double h;
@@ -449,9 +480,6 @@
             }
         }
 
-        /// <summary>
-        /// Сбрасывает цвет фона всех полей ввода и расчётных полей к стандартному состоянию.
-        /// </summary>
         private void ResetFieldColors()
         {
             textBoxH.BackColor = ValidBackColor;
@@ -463,12 +491,14 @@
             textBoxB1.BackColor = SystemColors.Control;
             textBoxB2.BackColor = SystemColors.Control;
             textBoxN2.BackColor = SystemColors.Control;
+            textBoxFilletRadius.BackColor = checkBoxFillet.Checked
+                ? ValidBackColor
+                : SystemColors.Control;
+            textBoxLegHeight.BackColor = checkBoxLegs.Checked
+                ? ValidBackColor
+                : SystemColors.Control;
         }
 
-        /// <summary>
-        /// Выделяет красным фоном поля расчётных параметров B1, B2 и N2
-        /// при нарушении минимально допустимых отступов собираемости.
-        /// </summary>
         private void SetColors()
         {
             if (_parameters.SideOffsetB1 < SpeakerParameters.MinSideOffsetB1)
@@ -487,13 +517,9 @@
             }
         }
 
-        /// <summary>
-        /// Блокирует ввод недопустимых символов в числовые поля, разрешая только цифры,
-        /// управляющие клавиши и десятичные разделители.
-        /// </summary>
-        /// <param name="sender">Источник события нажатия клавиши.</param>
-        /// <param name="e">Аргументы события нажатия клавиши.</param>
-        private void TextBox_OnlyDigitKeyPress(object sender, KeyPressEventArgs e)
+        private void TextBox_OnlyDigitKeyPress(
+            object sender,
+            KeyPressEventArgs e)
         {
             bool isControl = char.IsControl(e.KeyChar);
             bool isDigit = char.IsDigit(e.KeyChar);
@@ -504,32 +530,16 @@
             }
         }
 
-        /// <summary>
-        /// Обрабатывает изменение текста в полях ввода для мгновенного обновления
-        /// расчётных параметров B1, B2 и N2.
-        /// </summary>
-        /// <param name="sender">Источник события изменения текста.</param>
-        /// <param name="e">Аргументы события.</param>
         private void ParameterField_TextChanged(object sender, EventArgs e)
         {
             UpdateCalculatedFieldsOnly();
         }
 
-        /// <summary>
-        /// Запускает валидацию и подсветку ошибок после завершения ввода и потери фокуса полем.
-        /// </summary>
-        /// <param name="sender">Источник события потери фокуса.</param>
-        /// <param name="e">Аргументы события.</param>
         private void ParameterField_Changed(object sender, EventArgs e)
         {
             ValidateAndRefresh(false);
         }
 
-        /// <summary>
-        /// Обрабатывает нажатие кнопки «Построить модель».
-        /// </summary>
-        /// <param name="sender">Источник события нажатия кнопки.</param>
-        /// <param name="e">Аргументы события.</param>
         private void ButtonBuild_Click(object sender, EventArgs e)
         {
             BuildModel();

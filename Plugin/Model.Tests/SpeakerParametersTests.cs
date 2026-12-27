@@ -2,53 +2,43 @@
 {
     using System;
     using System.Collections.Generic;
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
     using Model;
+    using NUnit.Framework;
 
-    /// <summary>
-    /// Модульные тесты для проверки бизнес-логики, расчёта отступов
-    /// и валидации ограничений класса <see cref="SpeakerParameters"/>.
-    /// </summary>
-    [TestClass]
+    [TestFixture]
     public class SpeakerParametersTests
     {
-        /// <summary>
-        /// Проверяет, что конструктор по умолчанию инициализирует модель
-        /// корректными базовыми размерами без ошибок валидации.
-        /// </summary>
-        [TestMethod]
+        [Test]
+        [Description(
+            "Инициализация параметров по умолчанию без ошибок валидации")]
         public void DefaultParameters_AreValid()
         {
             SpeakerParameters parameters = new SpeakerParameters();
             parameters.CheckDependentParametersValue();
 
-            Assert.AreEqual(320.0, parameters.Height);
-            Assert.AreEqual(200.0, parameters.Width);
-            Assert.AreEqual(180.0, parameters.Depth);
-            Assert.AreEqual(10.0, parameters.WallThickness);
-            Assert.AreEqual(130.0, parameters.LowerDiameter);
-            Assert.AreEqual(70.0, parameters.UpperDiameter);
+            Assert.That(parameters.Height, Is.EqualTo(320.0));
+            Assert.That(parameters.Width, Is.EqualTo(200.0));
+            Assert.That(parameters.Depth, Is.EqualTo(180.0));
+            Assert.That(parameters.WallThickness, Is.EqualTo(10.0));
+            Assert.That(parameters.LowerDiameter, Is.EqualTo(130.0));
+            Assert.That(parameters.UpperDiameter, Is.EqualTo(70.0));
         }
 
-        /// <summary>
-        /// Проверяет точность вычисления зависимых отступов B1, B2 и N2
-        /// при стандартных параметрах корпуса и динамиков.
-        /// </summary>
-        [TestMethod]
+        [Test]
+        [Description(
+            "Расчёт зависимых отступов B1, B2 и N2 по умолчанию")]
         public void CalculateOffsets_DefaultParameters_ReturnsExpectedValues()
         {
             SpeakerParameters parameters = new SpeakerParameters();
 
-            Assert.AreEqual(35.0, parameters.SideOffsetB1);
-            Assert.AreEqual(65.0, parameters.SideOffsetB2);
-            Assert.AreEqual(90.0, parameters.TopOffsetN2);
+            Assert.That(parameters.SideOffsetB1, Is.EqualTo(35.0));
+            Assert.That(parameters.SideOffsetB2, Is.EqualTo(65.0));
+            Assert.That(parameters.TopOffsetN2, Is.EqualTo(90.0));
         }
 
-        /// <summary>
-        /// Проверяет пересчёт динамических границ допустимых значений
-        /// при изменении основных геометрических параметров.
-        /// </summary>
-        [TestMethod]
+        [Test]
+        [Description(
+            "Пересчёт динамических границ допустимых значений")]
         public void UpdateDynamicLimits_RecalculatesBoundsCorrectly()
         {
             SpeakerParameters parameters = new SpeakerParameters
@@ -61,112 +51,121 @@
                 UpperDiameter = 80.0
             };
 
-            Assert.AreEqual(280.0, parameters.DynamicMinHeight);
-            Assert.AreEqual(190.0, parameters.DynamicMinWidth);
-            Assert.AreEqual(170.0, parameters.DynamicMaxLowerDiameter);
-            Assert.AreEqual(110.0, parameters.DynamicMaxUpperDiameter);
+            Assert.That(parameters.DynamicMinHeight, Is.EqualTo(280.0));
+            Assert.That(parameters.DynamicMinWidth, Is.EqualTo(190.0));
+            Assert.That(
+                parameters.DynamicMaxLowerDiameter,
+                Is.EqualTo(170.0));
+            Assert.That(
+                parameters.DynamicMaxUpperDiameter,
+                Is.EqualTo(110.0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе высоты корпуса H
-        /// за нижнюю и верхнюю границы допустимого диапазона (200–500 мм).
-        /// </summary>
-        /// <param name="height">Тестируемое значение высоты корпуса H, мм.</param>
-        [DataTestMethod]
-        [DataRow(199.9)]
-        [DataRow(500.1)]
+        [Test]
+        [Description(
+            "Ошибка при выходе высоты H за пределы 200–500 мм")]
+        [TestCase(199.9, TestName = "Высота H ниже минимума (199.9 мм)")]
+        [TestCase(500.1, TestName = "Высота H выше максимума (500.1 мм)")]
         public void ValidateHeight_OutOfRange_ReturnsError(double height)
         {
-            SpeakerParameters parameters = new SpeakerParameters { Height = height };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                Height = height
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе ширины корпуса W
-        /// за нижнюю и верхнюю границы допустимого диапазона (150–300 мм).
-        /// </summary>
-        /// <param name="width">Тестируемое значение ширины корпуса W, мм.</param>
-        [DataTestMethod]
-        [DataRow(149.9)]
-        [DataRow(300.1)]
+        [Test]
+        [Description(
+            "Ошибка при выходе ширины W за пределы 150–300 мм")]
+        [TestCase(149.9, TestName = "Ширина W ниже минимума (149.9 мм)")]
+        [TestCase(300.1, TestName = "Ширина W выше максимума (300.1 мм)")]
         public void ValidateWidth_OutOfRange_ReturnsError(double width)
         {
-            SpeakerParameters parameters = new SpeakerParameters { Width = width };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                Width = width
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе глубины корпуса D
-        /// за нижнюю и верхнюю границы допустимого диапазона (120–240 мм).
-        /// </summary>
-        /// <param name="depth">Тестируемое значение глубины корпуса D, мм.</param>
-        [DataTestMethod]
-        [DataRow(119.9)]
-        [DataRow(240.1)]
+        [Test]
+        [Description(
+            "Ошибка при выходе глубины D за пределы 120–240 мм")]
+        [TestCase(119.9, TestName = "Глубина D ниже минимума (119.9 мм)")]
+        [TestCase(240.1, TestName = "Глубина D выше максимума (240.1 мм)")]
         public void ValidateDepth_OutOfRange_ReturnsError(double depth)
         {
-            SpeakerParameters parameters = new SpeakerParameters { Depth = depth };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                Depth = depth
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе толщины стенок T
-        /// за нижнюю и верхнюю границы допустимого диапазона (5–15 мм).
-        /// </summary>
-        /// <param name="thickness">Тестируемое значение толщины стенки T, мм.</param>
-        [DataTestMethod]
-        [DataRow(4.9)]
-        [DataRow(15.1)]
-        public void ValidateWallThickness_OutOfRange_ReturnsError(double thickness)
+        [Test]
+        [Description(
+            "Ошибка при выходе толщины стенок T за пределы 5–15 мм")]
+        [TestCase(4.9, TestName = "Толщина T ниже минимума (4.9 мм)")]
+        [TestCase(15.1, TestName = "Толщина T выше максимума (15.1 мм)")]
+        public void ValidateWallThickness_OutOfRange_ReturnsError(
+            double thickness)
         {
-            SpeakerParameters parameters = new SpeakerParameters { WallThickness = thickness };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                WallThickness = thickness
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе диаметра нижнего динамика D1
-        /// за границы допустимого диапазона (100–250 мм).
-        /// </summary>
-        /// <param name="d1">Тестируемое значение диаметра нижнего динамика D1, мм.</param>
-        [DataTestMethod]
-        [DataRow(99.9)]
-        [DataRow(250.1)]
+        [Test]
+        [Description(
+            "Ошибка при выходе диаметра D1 за пределы 100–250 мм")]
+        [TestCase(99.9, TestName = "Диаметр D1 ниже минимума (99.9 мм)")]
+        [TestCase(250.1, TestName = "Диаметр D1 выше максимума (250.1 мм)")]
         public void ValidateLowerDiameter_OutOfRange_ReturnsError(double d1)
         {
-            SpeakerParameters parameters = new SpeakerParameters { LowerDiameter = d1 };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                LowerDiameter = d1
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет возврат ошибки валидации при выходе диаметра верхнего динамика D2
-        /// за границы допустимого диапазона (40–190 мм).
-        /// </summary>
-        /// <param name="d2">Тестируемое значение диаметра верхнего динамика D2, мм.</param>
-        [DataTestMethod]
-        [DataRow(39.9)]
-        [DataRow(190.1)]
+        [Test]
+        [Description(
+            "Ошибка при выходе диаметра D2 за пределы 40–190 мм")]
+        [TestCase(39.9, TestName = "Диаметр D2 ниже минимума (39.9 мм)")]
+        [TestCase(190.1, TestName = "Диаметр D2 выше максимума (190.1 мм)")]
         public void ValidateUpperDiameter_OutOfRange_ReturnsError(double d2)
         {
-            SpeakerParameters parameters = new SpeakerParameters { UpperDiameter = d2 };
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                UpperDiameter = d2
+            };
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет нарушение условия собираемости по ширине для нижнего динамика D1,
-        /// когда боковой отступ B1 меньше 25 мм или отрицателен.
-        /// </summary>
-        /// <param name="width">Ширина корпуса W, мм.</param>
-        /// <param name="d1">Диаметр нижнего динамика D1, мм.</param>
-        [DataTestMethod]
-        [DataRow(160.0, 120.0)]
-        [DataRow(150.0, 200.0)]
-        public void ValidateSideOffsetB1_BelowMinimum_ReturnsError(double width, double d1)
+        [Test]
+        [Description(
+            "Ошибка собираемости по ширине при отступе B1 меньше 25 мм")]
+        [TestCase(
+            160.0,
+            120.0,
+            TestName = "Положительный отступ B1 меньше 25 мм (20 мм)")]
+        [TestCase(
+            150.0,
+            200.0,
+            TestName = "Отрицательный отступ B1 (-25 мм)")]
+        public void ValidateSideOffsetB1_BelowMinimum_ReturnsError(
+            double width,
+            double d1)
         {
             SpeakerParameters parameters = new SpeakerParameters
             {
@@ -175,19 +174,23 @@
             };
 
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет нарушение условия собираемости по ширине для верхнего динамика D2,
-        /// когда боковой отступ B2 меньше 55 мм или отрицателен.
-        /// </summary>
-        /// <param name="width">Ширина корпуса W, мм.</param>
-        /// <param name="d2">Диаметр верхнего динамика D2, мм.</param>
-        [DataTestMethod]
-        [DataRow(160.0, 60.0)]
-        [DataRow(150.0, 180.0)]
-        public void ValidateSideOffsetB2_BelowMinimum_ReturnsError(double width, double d2)
+        [Test]
+        [Description(
+            "Ошибка собираемости по ширине при отступе B2 меньше 55 мм")]
+        [TestCase(
+            160.0,
+            60.0,
+            TestName = "Положительный отступ B2 меньше 55 мм (50 мм)")]
+        [TestCase(
+            150.0,
+            180.0,
+            TestName = "Отрицательный отступ B2 (-15 мм)")]
+        public void ValidateSideOffsetB2_BelowMinimum_ReturnsError(
+            double width,
+            double d2)
         {
             SpeakerParameters parameters = new SpeakerParameters
             {
@@ -196,19 +199,22 @@
             };
 
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет нарушение условия собираемости по высоте,
-        /// когда верхний отступ N2 меньше 30 мм или отрицателен.
-        /// </summary>
-        /// <param name="height">Высота корпуса H, мм.</param>
-        /// <param name="d1">Диаметр нижнего динамика D1, мм.</param>
-        /// <param name="d2">Диаметр верхнего динамика D2, мм.</param>
-        [DataTestMethod]
-        [DataRow(220.0, 120.0, 60.0)]
-        [DataRow(200.0, 200.0, 180.0)]
+        [Test]
+        [Description(
+            "Ошибка собираемости по высоте при отступе N2 меньше 30 мм")]
+        [TestCase(
+            220.0,
+            120.0,
+            60.0,
+            TestName = "Положительный отступ N2 меньше 30 мм (10 мм)")]
+        [TestCase(
+            200.0,
+            200.0,
+            180.0,
+            TestName = "Отрицательный отступ N2 (-210 мм)")]
         public void ValidateTopOffsetN2_BelowMinimum_ReturnsError(
             double height,
             double d1,
@@ -222,24 +228,56 @@
             };
 
             List<string> errors = parameters.ValidateAll();
-            Assert.IsTrue(errors.Count > 0);
+            Assert.That(errors.Count, Is.GreaterThan(0));
         }
 
-        /// <summary>
-        /// Проверяет выброс исключения <see cref="ArgumentException"/>
-        /// при вызове <see cref="SpeakerParameters.CheckDependentParametersValue"/>
-        /// с некорректными параметрами.
-        /// </summary>
-        [TestMethod]
-        public void CheckDependentParametersValue_InvalidParameters_ThrowsArgumentException()
+        [Test]
+        [Description(
+            "Выброс ArgumentException при проверке некорректных параметров")]
+        public void CheckDependentParametersValue_Invalid_ThrowsException()
         {
             SpeakerParameters parameters = new SpeakerParameters
             {
                 Height = 600.0
             };
 
-            Assert.ThrowsException<ArgumentException>(
+            Assert.Throws<ArgumentException>(
                 () => parameters.CheckDependentParametersValue());
         }
+
+        [Test]
+        [Description(
+            "Ошибка при выходе радиуса скругления за пределы 2–10 мм")]
+        [TestCase(1.9, TestName = "Радиус скругления ниже минимума (1.9 мм)")]
+        [TestCase(10.1, TestName = "Радиус скругления выше максимума (10.1 мм)")]
+        public void ValidateFilletRadius_OutOfRange_ReturnsError(double radius)
+        {
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                IsFilletEnabled = true,
+                FilletRadius = radius
+            };
+
+            List<string> errors = parameters.ValidateAll();
+            Assert.That(errors.Count, Is.GreaterThan(0));
+        }
+
+        [Test]
+        [Description(
+            "Ошибка при выходе высоты ножек за пределы 2–7 мм")]
+        [TestCase(1.9, TestName = "Высота ножек ниже минимума (1.9 мм)")]
+        [TestCase(7.1, TestName = "Высота ножек выше максимума (7.1 мм)")]
+        public void ValidateLegHeight_OutOfRange_ReturnsError(double height)
+        {
+            SpeakerParameters parameters = new SpeakerParameters
+            {
+                IsLegsEnabled = true,
+                LegHeight = height
+            };
+
+            List<string> errors = parameters.ValidateAll();
+            Assert.That(errors.Count, Is.GreaterThan(0));
+        }
+
     }
 }

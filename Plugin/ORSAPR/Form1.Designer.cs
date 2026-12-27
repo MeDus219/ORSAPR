@@ -10,7 +10,9 @@
         /// <summary>
         /// Освободить все используемые ресурсы.
         /// </summary>
-        /// <param name="disposing">истинно, если управляемый ресурс должен быть удален; иначе ложно.</param>
+        /// <param name="disposing">
+        /// истинно, если управляемый ресурс должен быть удален;
+        /// иначе ложно.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -57,11 +59,19 @@
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.groupBoxNotifications = new System.Windows.Forms.GroupBox();
             this.richTextBoxNotifications = new System.Windows.Forms.RichTextBox();
+            this.checkBoxFillet = new System.Windows.Forms.CheckBox();
+            this.checkBoxLegs = new System.Windows.Forms.CheckBox();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.textBoxLegHeight = new System.Windows.Forms.TextBox();
+            this.textBoxFilletRadius = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.groupBoxNotifications.SuspendLayout();
+            this.groupBox4.SuspendLayout();
             this.SuspendLayout();
             // 
             // textBoxH
@@ -203,7 +213,7 @@
             // 
             // buttonBuild
             // 
-            this.buttonBuild.Location = new System.Drawing.Point(174, 480);
+            this.buttonBuild.Location = new System.Drawing.Point(180, 586);
             this.buttonBuild.Name = "buttonBuild";
             this.buttonBuild.Size = new System.Drawing.Size(186, 37);
             this.buttonBuild.TabIndex = 16;
@@ -364,35 +374,119 @@
             // 
             // richTextBoxNotifications
             // 
-            this.richTextBoxNotifications.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.richTextBoxNotifications.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))),
-            ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.richTextBoxNotifications.Location = new System.Drawing.Point(6, 25);
+            this.richTextBoxNotifications.BorderStyle =
+                System.Windows.Forms.BorderStyle.None;
+            this.richTextBoxNotifications.ForeColor =
+                System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.richTextBoxNotifications.Location =
+                new System.Drawing.Point(6, 25);
             this.richTextBoxNotifications.Name = "richTextBoxNotifications";
             this.richTextBoxNotifications.ReadOnly = true;
             this.richTextBoxNotifications.Size = new System.Drawing.Size(767, 188);
             this.richTextBoxNotifications.TabIndex = 0;
             this.richTextBoxNotifications.Text = "";
             // 
+            // checkBoxFillet
+            // 
+            this.checkBoxFillet.AutoSize = true;
+            this.checkBoxFillet.Location = new System.Drawing.Point(10, 36);
+            this.checkBoxFillet.Name = "checkBoxFillet";
+            this.checkBoxFillet.Size = new System.Drawing.Size(172, 24);
+            this.checkBoxFillet.TabIndex = 29;
+            this.checkBoxFillet.Text = "Скругление рёбер";
+            this.checkBoxFillet.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxLegs
+            // 
+            this.checkBoxLegs.AutoSize = true;
+            this.checkBoxLegs.Location = new System.Drawing.Point(10, 66);
+            this.checkBoxLegs.Name = "checkBoxLegs";
+            this.checkBoxLegs.Size = new System.Drawing.Size(153, 24);
+            this.checkBoxLegs.TabIndex = 30;
+            this.checkBoxLegs.Text = "Опорные ножки";
+            this.checkBoxLegs.UseVisualStyleBackColor = true;
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.label8);
+            this.groupBox4.Controls.Add(this.label7);
+            this.groupBox4.Controls.Add(this.textBoxLegHeight);
+            this.groupBox4.Controls.Add(this.textBoxFilletRadius);
+            this.groupBox4.Controls.Add(this.checkBoxFillet);
+            this.groupBox4.Controls.Add(this.checkBoxLegs);
+            this.groupBox4.Location = new System.Drawing.Point(12, 480);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(517, 100);
+            this.groupBox4.TabIndex = 31;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Дополнительные параметры";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(313, 72);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(62, 20);
+            this.label8.TabIndex = 34;
+            this.label8.Text = "2 - 7мм";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(313, 40);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(71, 20);
+            this.label7.TabIndex = 33;
+            this.label7.Text = "2 - 10мм";
+            // 
+            // textBoxLegHeight
+            // 
+            this.textBoxLegHeight.Enabled = false;
+            this.textBoxLegHeight.Location = new System.Drawing.Point(185, 68);
+            this.textBoxLegHeight.Name = "textBoxLegHeight";
+            this.textBoxLegHeight.Size = new System.Drawing.Size(122, 26);
+            this.textBoxLegHeight.TabIndex = 32;
+            this.textBoxLegHeight.KeyPress +=
+                new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
+            this.textBoxLegHeight.Leave +=
+                new System.EventHandler(this.ParameterField_Changed);
+            // 
+            // textBoxFilletRadius
+            // 
+            this.textBoxFilletRadius.Enabled = false;
+            this.textBoxFilletRadius.Location = new System.Drawing.Point(185, 36);
+            this.textBoxFilletRadius.Name = "textBoxFilletRadius";
+            this.textBoxFilletRadius.Size = new System.Drawing.Size(122, 26);
+            this.textBoxFilletRadius.TabIndex = 31;
+            this.textBoxFilletRadius.KeyPress +=
+                new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
+            this.textBoxFilletRadius.Leave +=
+                new System.EventHandler(this.ParameterField_Changed);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1332, 777);
+            this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.groupBoxNotifications);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.buttonBuild);
             this.Name = "Form1";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition =
+                System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Компьютерная аудиоколонка";
+            this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             this.groupBoxNotifications.ResumeLayout(false);
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -428,5 +522,12 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.GroupBox groupBoxNotifications;
         private System.Windows.Forms.RichTextBox richTextBoxNotifications;
+        private System.Windows.Forms.CheckBox checkBoxFillet;
+        private System.Windows.Forms.CheckBox checkBoxLegs;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.TextBox textBoxLegHeight;
+        private System.Windows.Forms.TextBox textBoxFilletRadius;
     }
 }

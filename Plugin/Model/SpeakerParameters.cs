@@ -15,7 +15,7 @@
         public const double Gap = 15.0;
 
         /// <summary>
-        /// Неизменяемая константа отступа нижнего динамика от нижнего края N1, мм.
+        /// Неизменяемая константа отступа нижнего динамика N1, мм.
         /// </summary>
         public const double OffsetN1 = 15.0;
 
@@ -80,21 +80,40 @@
         public const double MaxWallThickness = 15.0;
 
         /// <summary>
-        /// Минимально допустимый боковой отступ нижнего динамика B1, мм.
+        /// Минимально допустимый боковой отступ динамика B1, мм.
         /// </summary>
         public const double MinSideOffsetB1 = 25.0;
 
         /// <summary>
-        /// Минимально допустимый боковой отступ верхнего динамика B2, мм.
+        /// Минимально допустимый боковой отступ динамика B2, мм.
         /// </summary>
         public const double MinSideOffsetB2 = 55.0;
 
         /// <summary>
-        /// Минимально допустимый верхний отступ верхнего динамика N2, мм.
+        /// Минимально допустимый верхний отступ динамика N2, мм.
         /// </summary>
         public const double MinTopOffsetN2 = 30.0;
 
-        //TODO: XML-comments
+        /// <summary>
+        /// Минимально допустимый радиус скругления рёбер, мм.
+        /// </summary>
+        public const double MinFilletRadius = 2.0;
+
+        /// <summary>
+        /// Максимально допустимый радиус скругления рёбер, мм.
+        /// </summary>
+        public const double MaxFilletRadius = 10.0;
+
+        /// <summary>
+        /// Минимально допустимая высота опорных ножек, мм.
+        /// </summary>
+        public const double MinLegHeight = 2.0;
+
+        /// <summary>
+        /// Максимально допустимая высота опорных ножек, мм.
+        /// </summary>
+        public const double MaxLegHeight = 7.0;
+
         private double _height;
         private double _depth;
         private double _width;
@@ -103,8 +122,8 @@
         private double _wallThickness;
 
         /// <summary>
-        /// Инициализирует новый экземпляр класса <see cref="SpeakerParameters"/>
-        /// корректными значениями по умолчанию.
+        /// Инициализирует новый экземпляр класса
+        /// <see cref="SpeakerParameters"/> значениями по умолчанию.
         /// </summary>
         public SpeakerParameters()
         {
@@ -114,6 +133,10 @@
             _lowerDiameter = 130.0;
             _upperDiameter = 70.0;
             _wallThickness = 10.0;
+            IsFilletEnabled = false;
+            FilletRadius = 5.0;
+            IsLegsEnabled = false;
+            LegHeight = 4.0;
             UpdateDynamicLimits();
         }
 
@@ -218,6 +241,26 @@
         }
 
         /// <summary>
+        /// Возвращает или задаёт признак включения скругления рёбер.
+        /// </summary>
+        public bool IsFilletEnabled { get; set; }
+
+        /// <summary>
+        /// Возвращает или задаёт радиус скругления внешних рёбер, мм.
+        /// </summary>
+        public double FilletRadius { get; set; }
+
+        /// <summary>
+        /// Возвращает или задаёт признак добавления опорных ножек.
+        /// </summary>
+        public bool IsLegsEnabled { get; set; }
+
+        /// <summary>
+        /// Возвращает или задаёт высоту опорных ножек, мм.
+        /// </summary>
+        public double LegHeight { get; set; }
+
+        /// <summary>
         /// Динамический нижний предел высоты H, мм.
         /// </summary>
         public double DynamicMinHeight { get; private set; }
@@ -266,8 +309,10 @@
         {
             get
             {
-                //TODO: RSDN
-                return _height - (Gap + OffsetN1) - _lowerDiameter - _upperDiameter;
+                return _height
+                    - (Gap + OffsetN1)
+                    - _lowerDiameter
+                    - _upperDiameter;
             }
         }
 
@@ -281,7 +326,8 @@
 
             DynamicMinHeight = Math.Max(
                 BaseMinHeight,
-                _lowerDiameter + _upperDiameter + fixedVertical + MinTopOffsetN2);
+                _lowerDiameter + _upperDiameter + 
+                fixedVertical + MinTopOffsetN2);
 
             double minWidthForD1 = _lowerDiameter + (MinSideOffsetB1 * 2.0);
             double minWidthForD2 = _upperDiameter + (MinSideOffsetB2 * 2.0);
@@ -290,38 +336,41 @@
                 Math.Max(minWidthForD1, minWidthForD2));
 
             double maxD1ByWidth = _width - (MinSideOffsetB1 * 2.0);
-            //TODO: RSDN
-            double maxD1ByHeight = _height - _upperDiameter - MinTopOffsetN2 - fixedVertical;
+            double maxD1ByHeight =
+                _height - _upperDiameter - MinTopOffsetN2 - fixedVertical;
             DynamicMaxLowerDiameter = Math.Min(
                 BaseMaxLowerDiameter,
                 Math.Min(maxD1ByWidth, maxD1ByHeight));
 
             double maxD2ByWidth = _width - (MinSideOffsetB2 * 2.0);
-            //TODO: RSDN
-            double maxD2ByHeight = _height - _lowerDiameter - MinTopOffsetN2 - fixedVertical;
+            double maxD2ByHeight =
+                _height - _lowerDiameter - MinTopOffsetN2 - fixedVertical;
             DynamicMaxUpperDiameter = Math.Min(
                 BaseMaxUpperDiameter,
                 Math.Min(maxD2ByWidth, maxD2ByHeight));
         }
 
         /// <summary>
-        /// Проверяет выполнение всех диапазонов и геометрических ограничений.
-        /// При наличии нарушений выбрасывает <see cref="ArgumentException"/>.
+        /// Проверяет выполнение всех диапазонов и геометрических
+        /// ограничений. При наличии нарушений выбрасывает
+        /// <see cref="ArgumentException"/>.
         /// </summary>
         public void CheckDependentParametersValue()
         {
             List<string> errors = ValidateAll();
             if (errors.Count > 0)
             {
-                //TODO: RSDN
-                throw new ArgumentException(string.Join(Environment.NewLine, errors));
+                throw new ArgumentException(
+                    string.Join(Environment.NewLine, errors));
             }
         }
 
         /// <summary>
         /// Возвращает список всех текущих ошибок валидации параметров.
         /// </summary>
-        /// <returns>Список сообщений об ошибках (пустой, если данные корректны).</returns>
+        /// <returns>
+        /// Список сообщений об ошибках (пустой при корректных данных).
+        /// </returns>
         public List<string> ValidateAll()
         {
             UpdateDynamicLimits();
@@ -329,40 +378,47 @@
 
             if (_height < BaseMinHeight || _height > MaxHeight)
             {
-                //TODO: use consts
                 errors.Add(
-                    $"Высота (H): значение должно быть в диапазоне от {BaseMinHeight} до {MaxHeight}");
+                    "Высота (H): значение должно быть в диапазоне "
+                    + $"от {BaseMinHeight} до {MaxHeight} мм");
             }
 
             if (_width < BaseMinWidth || _width > MaxWidth)
             {
-                //TODO: use consts
                 errors.Add(
-                    $"Ширина (W): значение должно быть в диапазоне от {BaseMinWidth} до {MaxWidth} мм");
+                    "Ширина (W): значение должно быть в диапазоне "
+                    + $"от {BaseMinWidth} до {MaxWidth} мм");
             }
 
             if (_depth < MinDepth || _depth > MaxDepth)
             {
                 errors.Add(
-                    $"Глубина (D): значение должно быть в диапазоне от {MinDepth} до {MaxDepth} мм");
+                    "Глубина (D): значение должно быть в диапазоне "
+                    + $"от {MinDepth} до {MaxDepth} мм");
             }
 
-            if (_wallThickness < MinWallThickness || _wallThickness > MaxWallThickness)
+            if (_wallThickness < MinWallThickness
+                || _wallThickness > MaxWallThickness)
             {
                 errors.Add(
-                    $"Толщина стенок (T): значение должно быть в диапазоне от {MinWallThickness} до {MaxWallThickness} мм");
+                    "Толщина стенок (T): значение должно быть в диапазоне "
+                    + $"от {MinWallThickness} до {MaxWallThickness} мм");
             }
 
-            if (_lowerDiameter < MinLowerDiameter || _lowerDiameter > BaseMaxLowerDiameter)
+            if (_lowerDiameter < MinLowerDiameter
+                || _lowerDiameter > BaseMaxLowerDiameter)
             {
                 errors.Add(
-                    $"Динамик 1 (D1): значение должно быть в диапазоне от {MinLowerDiameter} до {BaseMaxLowerDiameter} мм");
+                    "Динамик 1 (D1): значение должно быть в диапазоне "
+                    + $"от {MinLowerDiameter} до {BaseMaxLowerDiameter} мм");
             }
 
-            if (_upperDiameter < MinUpperDiameter || _upperDiameter > BaseMaxUpperDiameter)
+            if (_upperDiameter < MinUpperDiameter
+                || _upperDiameter > BaseMaxUpperDiameter)
             {
                 errors.Add(
-                    $"Динамик 2 (D2): значение должно быть в диапазоне от {MinUpperDiameter} до {BaseMaxUpperDiameter} мм");
+                    "Динамик 2 (D2): значение должно быть в диапазоне "
+                    + $"от {MinUpperDiameter} до {BaseMaxUpperDiameter} мм");
             }
 
             if (SideOffsetB1 < 0)
@@ -402,6 +458,23 @@
                 errors.Add(
                     "Нарушено условие собираемости по высоте: "
                     + $"отступ N2 должен быть не менее {MinTopOffsetN2} мм");
+            }
+
+            if (IsFilletEnabled
+                && (FilletRadius < MinFilletRadius
+                    || FilletRadius > MaxFilletRadius))
+            {
+                errors.Add(
+                    "Радиус скругления: значение должно быть в диапазоне "
+                    + $"от {MinFilletRadius} до {MaxFilletRadius} мм");
+            }
+
+            if (IsLegsEnabled
+                && (LegHeight < MinLegHeight || LegHeight > MaxLegHeight))
+            {
+                errors.Add(
+                    "Высота ножек: значение должно быть в диапазоне "
+                    + $"от {MinLegHeight} до {MaxLegHeight} мм");
             }
 
             return errors;
