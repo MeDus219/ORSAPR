@@ -10,6 +10,7 @@
     /// </summary>
     public class AudioSpeakerBuilder
     {
+        //TODO: XML-comments
         private readonly KompasWrapper _wrapper;
 
         /// <summary>
@@ -72,6 +73,7 @@
             _wrapper.ExtrudeFace(sketchEntity, d);
         }
 
+        //TODO: XML-comments
         private void ApplyShellOperation(
             double w,
             double h,

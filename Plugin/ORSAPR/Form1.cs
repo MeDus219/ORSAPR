@@ -8,12 +8,14 @@
     using Model;
     using Wrapper;
 
+    //TODO: переименовать форму
     /// <summary>
     /// Главное окно пользовательского интерфейса плагина построения
     /// 3D-модели компьютерной аудиоколонки в системе КОМПАС-3D.
     /// </summary>
     public partial class Form1 : Form
     {
+        //TODO: XML-comments
         private static readonly Color ErrorBackColor = Color.LightCoral;
         private static readonly Color ValidBackColor = SystemColors.Window;
 
@@ -109,6 +111,7 @@
             textBoxLegHeight.KeyPress += TextBox_OnlyDigitKeyPress;
         }
 
+        //TODO: duplication
         private void CheckBoxFillet_CheckedChanged(object sender, EventArgs e)
         {
             textBoxFilletRadius.Enabled = checkBoxFillet.Checked;
@@ -125,6 +128,7 @@
             ValidateAndRefresh(false);
         }
 
+        //TODO: duplication
         private void CheckBoxLegs_CheckedChanged(object sender, EventArgs e)
         {
             textBoxLegHeight.Enabled = checkBoxLegs.Checked;

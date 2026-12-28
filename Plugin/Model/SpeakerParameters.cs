@@ -114,6 +114,7 @@
         /// </summary>
         public const double MaxLegHeight = 7.0;
 
+        //TODO: XML-comments
         private double _height;
         private double _depth;
         private double _width;

@@ -12,6 +12,7 @@
     /// </summary>
     public class KompasWrapper
     {
+        //TODO: XML-comments
         private KompasObject _kompasObject;
         private ksDocument3D _document3D;
         private ksPart _part;
