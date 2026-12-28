@@ -22,9 +22,9 @@
             0.000000000931322574615478515625;
 
         /// <summary>
-        /// Точка входа консольного приложения. Запрашивает режим нагрузки,
-        /// выполняет циклическое построение 3D-моделей в КОМПАС-3D
-        /// и записывает время построения и объём занятой ОЗУ в лог-файл.
+        /// Точка входа консольного приложения. Запрашивает режим
+        /// нагрузки, выполняет циклическое построение и закрытие
+        /// 3D-моделей в КОМПАС-3D, записывая метрики в лог-файл.
         /// </summary>
         private static void Main()
         {
@@ -40,30 +40,43 @@
 
             AudioSpeakerBuilder builder = new AudioSpeakerBuilder();
             Stopwatch stopWatch = new Stopwatch();
+            PerformanceCounter cpuCounter = new PerformanceCounter(
+                "Processor", "% Processor Time", "_Total");
+            cpuCounter.NextValue();
+
             int count = 0;
 
             Console.WriteLine(
                 "Тест запущен. Нажмите любую клавишу для остановки...");
 
-            using (StreamWriter streamWriter = new StreamWriter(fileName))
+            using (StreamWriter streamWriter =
+                new StreamWriter(fileName))
             {
+                streamWriter.WriteLine(
+                    "Итерация\tВремя\tЦП (%)\tОЗУ (ГБ)");
+
                 while (!Console.KeyAvailable)
                 {
                     stopWatch.Start();
                     builder.Build(parameters);
                     stopWatch.Stop();
 
+                    // Закрываем текущий документ после построения
+                    builder.CloseCurrentDocument();
+
+                    float cpuUsage = cpuCounter.NextValue();
                     ComputerInfo computerInfo = new ComputerInfo();
                     double usedMemory =
                         (computerInfo.TotalPhysicalMemory
-                            - computerInfo.AvailablePhysicalMemory)
+                        - computerInfo.AvailablePhysicalMemory)
                         * GigabyteInByte;
 
                     string line = string.Format(
                         CultureInfo.InvariantCulture,
-                        "{0}\t{1:hh\\:mm\\:ss\\.fff}\t{2:F8}",
+                        "{0}\t{1:hh\\:mm\\:ss\\.fff}\t{2:F2}\t{3:F8}",
                         ++count,
                         stopWatch.Elapsed,
+                        cpuUsage,
                         usedMemory);
 
                     streamWriter.WriteLine(line);
@@ -73,21 +86,20 @@
             }
 
             Console.ReadKey(true);
+            cpuCounter.Dispose();
+
             ComputerInfo endInfo = new ComputerInfo();
-            double totalGb = endInfo.TotalPhysicalMemory * GigabyteInByte;
+            double totalGb =
+                endInfo.TotalPhysicalMemory * GigabyteInByte;
             Console.WriteLine($"End {totalGb:F2} GB");
         }
 
         /// <summary>
-        /// Формирует набор параметров аудиоколонки в соответствии с выбранным
-        /// режимом нагрузочного тестирования (минимальные, средние или
-        /// максимальные размеры с включёнными скруглением и ножками).
+        /// Формирует набор параметров аудиоколонки в соответствии
+        /// с выбранным режимом нагрузочного тестирования.
         /// </summary>
-        /// <param name="choice">Номер выбранного режима
-        /// («1», «2» или «3»).</param>
-        /// <returns>
-        /// Инициализированный экземпляр класса <see cref="SpeakerParameters"/>.
-        /// </returns>
+        /// <param name="choice">Номер режима («1», «2» или «3»).</param>
+        /// <returns>Экземпляр <see cref="SpeakerParameters"/>.</returns>
         private static SpeakerParameters CreateParameters(string choice)
         {
             if (choice == "1")
@@ -140,11 +152,10 @@
         }
 
         /// <summary>
-        /// Возвращает имя текстового файла для записи результатов замеров
-        /// в зависимости от выбранного режима тестирования.
+        /// Возвращает имя текстового файла для записи результатов
+        /// замеров в зависимости от выбранного режима тестирования.
         /// </summary>
-        /// <param name="choice">Номер выбранного режима
-        /// («1», «2» или «3»).</param>
+        /// <param name="choice">Номер режима («1», «2» или «3»).</param>
         /// <returns>Имя выходного файла лога.</returns>
         private static string GetLogFileName(string choice)
         {
