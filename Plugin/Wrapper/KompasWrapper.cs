@@ -308,5 +308,17 @@
                 "КОМПАС-3D не успел инициализировать API "
                 + "за отведённое время.");
         }
+
+        /// <summary>
+        /// Закрывает активный 3D-документ в КОМПАС-3D без сохранения.
+        /// </summary>
+        public void CloseDocument()
+        {
+            if (_document3D != null)
+            {
+                _document3D.close();
+                _document3D = null;
+            }
+        }
     }
 }

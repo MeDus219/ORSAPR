@@ -160,5 +160,13 @@
             sketchDef.EndEdit();
             _wrapper.ExtrudeReverse(sketchEntity, legHeight);
         }
+
+        /// <summary>
+        /// Закрывает текущий созданный документ детали.
+        /// </summary>
+        public void CloseCurrentDocument()
+        {
+            _wrapper.CloseDocument();
+        }
     }
 }

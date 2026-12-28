@@ -374,12 +374,9 @@
             // 
             // richTextBoxNotifications
             // 
-            this.richTextBoxNotifications.BorderStyle =
-                System.Windows.Forms.BorderStyle.None;
-            this.richTextBoxNotifications.ForeColor =
-                System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.richTextBoxNotifications.Location =
-                new System.Drawing.Point(6, 25);
+            this.richTextBoxNotifications.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.richTextBoxNotifications.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.richTextBoxNotifications.Location = new System.Drawing.Point(6, 25);
             this.richTextBoxNotifications.Name = "richTextBoxNotifications";
             this.richTextBoxNotifications.ReadOnly = true;
             this.richTextBoxNotifications.Size = new System.Drawing.Size(767, 188);
@@ -416,7 +413,7 @@
             this.groupBox4.Controls.Add(this.checkBoxLegs);
             this.groupBox4.Location = new System.Drawing.Point(12, 480);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(517, 100);
+            this.groupBox4.Size = new System.Drawing.Size(523, 100);
             this.groupBox4.TabIndex = 31;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Дополнительные параметры";
@@ -446,10 +443,8 @@
             this.textBoxLegHeight.Name = "textBoxLegHeight";
             this.textBoxLegHeight.Size = new System.Drawing.Size(122, 26);
             this.textBoxLegHeight.TabIndex = 32;
-            this.textBoxLegHeight.KeyPress +=
-                new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
-            this.textBoxLegHeight.Leave +=
-                new System.EventHandler(this.ParameterField_Changed);
+            this.textBoxLegHeight.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
+            this.textBoxLegHeight.Leave += new System.EventHandler(this.ParameterField_Changed);
             // 
             // textBoxFilletRadius
             // 
@@ -458,10 +453,8 @@
             this.textBoxFilletRadius.Name = "textBoxFilletRadius";
             this.textBoxFilletRadius.Size = new System.Drawing.Size(122, 26);
             this.textBoxFilletRadius.TabIndex = 31;
-            this.textBoxFilletRadius.KeyPress +=
-                new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
-            this.textBoxFilletRadius.Leave +=
-                new System.EventHandler(this.ParameterField_Changed);
+            this.textBoxFilletRadius.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBox_OnlyDigitKeyPress);
+            this.textBoxFilletRadius.Leave += new System.EventHandler(this.ParameterField_Changed);
             // 
             // Form1
             // 
@@ -475,8 +468,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.buttonBuild);
             this.Name = "Form1";
-            this.StartPosition =
-                System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Компьютерная аудиоколонка";
             this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
